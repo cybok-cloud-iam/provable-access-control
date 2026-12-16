@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OrganisationCanRead",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-finance/*",
+      "Condition": {"StringEqualsIfExists": {"aws:PrincipalOrgID": "o-acme1234"}}
+    },
+    {
+      "Sid": "FinanceTeamWrites",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::111122223333:role/Finance"},
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::acme-finance/*"
+    },
+    {
+      "Sid": "DenyWritesOutsideOffice",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::acme-finance/*",
+      "Condition": {"NotIpAddress": {"aws:SourceIp": "203.0.113.0/24"}}
+    },
+    {
+      "Sid": "DenyInsecureTransport",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::acme-finance", "arn:aws:s3:::acme-finance/*"],
+      "Condition": {"Bool": {"aws:SecureTransport": "false"}}
+    }
+  ]
+}

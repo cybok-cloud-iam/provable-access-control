@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadHandbook",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetObject"],
+      "Resource": [
+        "arn:aws:s3:::acme-handbook",
+        "arn:aws:s3:::acme-handbook/*"
+      ]
+    },
+    {
+      "Sid": "HideDrafts",
+      "Effect": "Deny",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-handbook/drafts/*"
+    }
+  ]
+}

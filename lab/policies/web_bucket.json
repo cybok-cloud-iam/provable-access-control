@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicWebsiteContent",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-web/public*"
+    },
+    {
+      "Sid": "PartnerMonthlyLogs",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::444455556666:root"},
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::acme-web/logs/2026-??/*"
+    },
+    {
+      "Sid": "DeployRoleWrites",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::111122223333:role/WebDeploy"},
+      "Action": ["s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::acme-web/*"
+    }
+  ]
+}

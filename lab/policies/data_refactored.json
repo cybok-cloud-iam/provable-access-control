@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EverythingButDeletes",
+      "Effect": "Allow",
+      "NotAction": "s3:Delete*",
+      "Resource": ["arn:aws:s3:::acme-data", "arn:aws:s3:::acme-data/*"]
+    },
+    {
+      "Sid": "ArchiveIsReadOnly",
+      "Effect": "Deny",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::acme-data/archive/"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StudyWebsiteIsPublic",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::harbour-study/site/*"
+    },
+    {
+      "Sid": "UniversityReadsSharedResults",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::123456789012:root"},
+      "Action": "s3:Get*",
+      "Resource": "arn:aws:s3:::harbour-study/shared/*"
+    },
+    {
+      "Sid": "StaffManageTheBucket",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::777788889999:root"},
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::harbour-study", "arn:aws:s3:::harbour-study/*"]
+    },
+    {
+      "Sid": "OnlyStewardReadsRawData",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::harbour-study/raw/*",
+      "Condition": {"ArnNotEquals": {"aws:PrincipalArn": "arn:aws:iam::777788889999:role/DataSteward"}}
+    }
+  ]
+}
